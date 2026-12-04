@@ -140,6 +140,56 @@ body.high-contrast .site-header {
   display: grid;
   place-items: center;
   box-shadow: 0 4px 12px rgba(18, 97, 79, 0.22);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.brand__mark--photo {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+}
+
+.brand__mark--photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--emerald);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.mobile-nav {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.85rem 0 1.1rem;
+}
+
+.mobile-nav__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.mobile-nav__inner a:not(.btn) {
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 700;
+  background: var(--surface-soft);
 }
 
 .brand__text {
@@ -392,9 +442,9 @@ h3 {
 }
 
 .phone-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
   background: linear-gradient(135deg, #156E5A, #0E5041);
   color: #FFFFFF;
   font-weight: 800;
@@ -402,6 +452,19 @@ h3 {
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.phone-avatar--photo {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+}
+
+.phone-avatar--photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .phone-title {
@@ -924,9 +987,397 @@ textarea {
   font-weight: 700;
 }
 
+/* Galerie des 4 écrans réels Jouvi */
+.screens-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.screen-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 24px;
+  padding: 1rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.mock-phone {
+  background: var(--bg);
+  border: 2.5px solid #24332E;
+  border-radius: 24px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-height: 285px;
+  font-size: 0.82rem;
+}
+
+.mock-bar {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  padding: 0 0.25rem;
+}
+
+.mock-mascot-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.45rem 0.55rem;
+}
+
+.mock-mascot-head img {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+.mock-mascot-head strong { display: block; font-size: 0.92rem; }
+
+.mock-pill {
+  display: inline-block;
+  background: var(--emerald-tint);
+  color: var(--emerald);
+  font-weight: 700;
+  font-size: 0.72rem;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+}
+
+.mock-bubble {
+  border-radius: 13px;
+  padding: 0.5rem 0.65rem;
+  line-height: 1.35;
+}
+
+.mock-bubble--user {
+  background: var(--emerald-tint);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.mock-bubble--jouvi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.mock-cta {
+  margin-top: auto;
+  background: var(--emerald);
+  color: #FFFFFF;
+  text-align: center;
+  font-weight: 800;
+  padding: 0.55rem 0.7rem;
+  border-radius: 13px;
+  font-size: 0.82rem;
+}
+
+.mock-cta--sm {
+  margin-top: 0.4rem;
+  padding: 0.42rem 0.6rem;
+  font-size: 0.78rem;
+}
+
+.mock-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.55rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.mock-box--done {
+  background: var(--emerald-tint);
+  border-color: var(--emerald);
+}
+
+.mock-box__title { font-weight: 800; color: var(--text); }
+
+.mock-progress {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  overflow: hidden;
+  margin: 0.2rem 0;
+}
+
+.mock-progress span {
+  display: block;
+  height: 100%;
+  background: var(--emerald);
+  border-radius: 999px;
+}
+
+.mock-warn {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--danger);
+}
+
+.mock-section-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--emerald);
+  margin-top: 0.15rem;
+}
+
+.mock-done-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--emerald);
+}
+
+.mock-person__top {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.mock-person__top strong { display: block; font-size: 0.86rem; }
+.mock-person__top small { color: var(--text-muted); font-size: 0.74rem; }
+
+.mock-initials {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+
+.mock-initials--emerald { background: var(--emerald-tint); color: var(--emerald); }
+.mock-initials--gold { background: var(--gold-tint); color: var(--gold); }
+
+.mock-btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}
+
+.mock-btn-solid {
+  background: var(--emerald);
+  color: #FFFFFF;
+  text-align: center;
+  border-radius: 10px;
+  padding: 0.32rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.mock-btn-soft {
+  background: var(--surface-soft);
+  color: var(--emerald);
+  border: 1px solid var(--border);
+  text-align: center;
+  border-radius: 10px;
+  padding: 0.32rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.mock-chips-row {
+  display: flex;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+}
+
+.mock-chips-row span {
+  flex: 1;
+  text-align: center;
+  padding: 0.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 0.72rem;
+}
+
+.mock-chips-row span.is-on {
+  background: var(--emerald);
+  color: #FFFFFF;
+  border-color: var(--emerald);
+}
+
+.screen-card__meta h3 {
+  font-size: 1.06rem;
+  margin-bottom: 0.35rem;
+}
+
+.screen-card__meta p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* Section Accompagnement à domicile (Activité de service) */
+.service-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 2.4rem;
+  align-items: center;
+}
+
+.service-photo-wrap {
+  position: relative;
+}
+
+.service-photo {
+  width: 100%;
+  border-radius: 26px;
+  border: 2px solid var(--border);
+  box-shadow: 0 20px 44px rgba(20, 29, 26, 0.14);
+  display: block;
+  object-fit: cover;
+}
+
+.service-badge {
+  margin-top: -1.6rem;
+  margin-left: 1rem;
+  margin-right: 1rem;
+  position: relative;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 0.75rem 1rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.service-badge img {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+.service-badge strong { display: block; font-size: 0.98rem; }
+.service-badge span { font-size: 0.86rem; color: var(--text-muted); }
+
+.service-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.service-steps li {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 1rem 1.1rem;
+}
+
+.service-steps__num {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: var(--emerald-tint);
+  color: var(--emerald);
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.service-steps strong { display: block; margin-bottom: 0.2rem; }
+.service-steps p { margin: 0; color: var(--text-muted); font-size: 0.94rem; }
+
+/* Formulaire demande de présentation dans download-box */
+.steps-card__intro {
+  margin: 0 0 0.85rem;
+  font-size: 0.93rem;
+}
+
+.need-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.need-check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  padding: 0.55rem 0.75rem;
+  font-weight: 600;
+  font-size: 0.94rem;
+  cursor: pointer;
+}
+
+.need-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: #FFFFFF;
+}
+
+.request-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.copy-feedback {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #F9D2A8;
+  min-height: 1.2em;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-brand img {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
 /* Responsive */
+@media (max-width: 1080px) {
+  .screens-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 960px) {
   .hero__grid,
+  .service-grid,
   .tools-layout,
   .scam-grid,
   .download-box {
@@ -940,8 +1391,13 @@ textarea {
   }
 }
 
+@media (max-width: 780px) {
+  .main-nav { display: none; }
+  .menu-toggle { display: inline-flex; }
+}
+
 @media (max-width: 680px) {
-  .main-nav a:not(.btn) { display: none; }
+  .screens-grid,
   .tools-grid,
   .pillars-grid {
     grid-template-columns: 1fr;

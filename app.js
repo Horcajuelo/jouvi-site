@@ -574,4 +574,45 @@
     });
   });
   scamCheckBtn.addEventListener("click", displayScamResult);
+
+  // --- 7. Menu mobile accessible ---
+  const menuToggle = document.getElementById("menu-toggle");
+  const mobileNav = document.getElementById("mobile-nav");
+  if (menuToggle && mobileNav) {
+    menuToggle.addEventListener("click", () => {
+      const open = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!open));
+      mobileNav.hidden = open;
+    });
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menuToggle.setAttribute("aria-expanded", "false");
+        mobileNav.hidden = true;
+      });
+    });
+  }
+
+  // --- 8. Générateur de message de demande de présentation à domicile ---
+  const copyRequestBtn = document.getElementById("copy-request-btn");
+  const copyFeedback = document.getElementById("copy-feedback");
+  if (copyRequestBtn && copyFeedback) {
+    copyRequestBtn.addEventListener("click", () => {
+      const checked = Array.from(document.querySelectorAll("#need-checks input:checked"))
+        .map((el) => el.value);
+      const needsText = checked.length
+        ? checked.join(", ")
+        : "une découverte générale de Jouvi";
+      const message = "Bonjour, je souhaiterais organiser une présentation et l’installation de Jouvi à domicile. Ce qui nous intéresse le plus : " + needsText + ". Quelles seraient vos disponibilités ?";
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(message).then(() => {
+          copyFeedback.textContent = "Message copié ! Vous pouvez le coller directement dans un SMS, WhatsApp ou e-mail.";
+        }).catch(() => {
+          copyFeedback.textContent = message;
+        });
+      } else {
+        copyFeedback.textContent = message;
+      }
+    });
+  }
 })();
