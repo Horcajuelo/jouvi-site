@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jouvi — Votre compagnon vocal simple, rassurant et autonome</title>
+  <meta name="description" content="Découvrez Jouvi, l’application Android pensée pour les seniors et les personnes peu à l’aise avec le numérique : rendez-vous, SMS, courriers, anti-arnaque, pilulier, radio et actualités à la voix." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barre de confort senior interactive (comme dans l'application) -->
+  <div class="comfort-bar" role="region" aria-label="Barre de confort de lecture">
+    <div class="container comfort-bar__inner">
+      <span class="comfort-bar__label">Confort de lecture :</span>
+      <div class="comfort-bar__controls">
+        <button type="button" class="chip-btn" id="font-dec" aria-label="Réduire la taille du texte">A−</button>
+        <span class="comfort-bar__scale" id="font-scale-label" aria-live="polite">100 %</span>
+        <button type="button" class="chip-btn" id="font-inc" aria-label="Agrandir la taille du texte">A+</button>
+        <button type="button" class="chip-btn" id="contrast-toggle" aria-pressed="false">Contraste renforcé</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- En-tête principal -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Jouvi Accueil">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+            <path d="M6 10a6 6 0 0 0 12 0"></path>
+            <line x1="12" y1="16" x2="12" y2="21"></line>
+            <line x1="9" y1="21" x2="15" y2="21"></line>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <strong>Jouvi</strong>
+          <small>Compagnon vocal · Android</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#essayer">Essayer</a>
+        <a href="#outils">Fonctionnalités</a>
+        <a href="#pourquoi">Pourquoi Jouvi</a>
+        <a href="#anti-arnaque">Anti-arnaque</a>
+        <a href="#telecharger" class="btn btn--primary btn--sm">Télécharger</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero + Sélecteur de profil + Téléphone simulateur -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <div class="eyebrow">CONÇU POUR LA SÉRÉNITÉ AU QUOTIDIEN</div>
+          <h1 id="hero-title">Un compagnon patient qui vous aide à la voix, sans jargon ni stress.</h1>
+          <p class="lead" id="hero-lead">
+            Parlez simplement à votre téléphone : Jouvi note vos rendez-vous, prépare vos SMS, lit vos courriers papier,
+            vérifie les arnaques, rappelle vos médicaments et lance la radio en un geste.
+          </p>
+
+          <!-- Bascule interactive Moi / Proche aidant -->
+          <div class="audience-switch" role="tablist" aria-label="Adapter la présentation">
+            <button type="button" class="audience-tab is-active" role="tab" aria-selected="true" data-audience="senior">
+              Pour moi au quotidien
+            </button>
+            <button type="button" class="audience-tab" role="tab" aria-selected="false" data-audience="family">
+              Pour un parent / proche
+            </button>
+          </div>
+
+          <div class="hero__actions">
+            <a href="#telecharger" class="btn btn--primary btn--lg">Télécharger Jouvi (2.9.1)</a>
+            <a href="#essayer" class="btn btn--secondary btn--lg">Essayer la démo interactive</a>
+          </div>
+
+          <ul class="trust-pills" id="hero-pills">
+            <li>Texte agrandissable jusqu’à 200 %</li>
+            <li>Confirmation avant chaque SMS ou appel</li>
+            <li>Données chiffrées sur votre téléphone</li>
+          </ul>
+        </div>
+
+        <!-- Téléphone interactif en direct -->
+        <div class="hero__demo" id="essayer">
+          <div class="phone-frame" aria-label="Simulateur interactif de Jouvi">
+            <div class="phone-status">
+              <span>Jouvi · Démo interactive</span>
+              <span class="phone-pill">En ligne</span>
+            </div>
+
+            <div class="phone-header">
+              <div class="phone-avatar" aria-hidden="true">J</div>
+              <div>
+                <div class="phone-title">Jouvi</div>
+                <div class="phone-subtitle" id="demo-status">Prêt à vous écouter</div>
+              </div>
+              <button type="button" class="mini-speak-btn" id="demo-speak-btn" title="Écouter la réponse de Jouvi">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="4 9 8 9 13 5 13 19 8 15 4 15"></polygon>
+                  <path d="M16 9a4 4 0 0 1 0 6"></path>
+                  <path d="M18.5 6.5a8 8 0 0 1 0 11"></path>
+                </svg>
+                <span>Écouter</span>
+              </button>
+            </div>
+
+            <div class="phone-screen" id="demo-chat" aria-live="polite">
+              <div class="bubble bubble--jouvi">
+                <span class="bubble__who">JOUVI</span>
+                <p>Bonjour ! Touchez un exemple ci-dessous ou écrivez votre demande pour voir comment je vous aide au quotidien.</p>
+              </div>
+            </div>
+
+            <div class="demo-presets" aria-label="Exemples de demandes à tester">
+              <button type="button" class="preset-chip" data-scenario="medoc_add">Ajouter au pilulier</button>
+              <button type="button" class="preset-chip" data-scenario="bonjour">Bonjour Jouvi</button>
+              <button type="button" class="preset-chip" data-scenario="sms">SMS à ma fille</button>
+              <button type="button" class="preset-chip" data-scenario="courrier">Lire un courrier</button>
+              <button type="button" class="preset-chip" data-scenario="rdv">Rendez-vous agenda</button>
+              <button type="button" class="preset-chip" data-scenario="radio">Radio + minuterie</button>
+            </div>
+
+            <form class="phone-input-bar" id="demo-form">
+              <label for="demo-input" class="sr-only">Écrire une demande à Jouvi</label>
+              <input id="demo-input" type="text" placeholder="Ex. Note dentiste jeudi à 15h…" autocomplete="off" />
+              <button type="submit" class="btn btn--primary btn--icon" aria-label="Envoyer la demande">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="13 6 19 12 13 18"></polyline>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explorateur interactif des 10 fonctionnalités clés -->
+    <section class="section" id="outils">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">TOUT L’ESSENTIEL EN UN SEUL ENDROIT</div>
+          <h2>10 outils pensés pour la vraie vie, accessibles à la voix ou en un appui</h2>
+          <p>Cliquez sur une carte pour découvrir concrètement son usage et l’essayer dans le simulateur.</p>
+        </div>
+
+        <div class="tools-layout">
+          <div class="tools-grid" id="tools-grid" role="list"></div>
+
+          <aside class="tool-detail card" id="tool-detail" aria-live="polite">
+            <div class="tool-detail__badge" id="detail-badge"></div>
+            <h3 id="detail-title">Sélectionnez un outil</h3>
+            <p class="tool-detail__desc" id="detail-desc"></p>
+
+            <div class="detail-box">
+              <span class="detail-box__label">EXEMPLE À DIRE À JOUVI</span>
+              <p class="detail-box__quote" id="detail-quote"></p>
+            </div>
+
+            <div class="detail-box detail-box--soft">
+              <span class="detail-box__label">CE QUE JOUVI FAIT POUR VOUS</span>
+              <ul class="detail-list" id="detail-points"></ul>
+            </div>
+
+            <button type="button" class="btn btn--primary btn--full" id="detail-try-btn">
+              Tester cet usage dans le simulateur
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Atelier interactif Anti-Arnaque -->
+    <section class="section section--tinted" id="anti-arnaque">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">BOUCLIER ANTI-ARNAQUE INTÉGRÉ</div>
+          <h2>Un doute sur un SMS ou un e-mail ? Vérifiez-le en 2 secondes.</h2>
+          <p>Testez ici le vérificateur local de Jouvi : aucune donnée n’est envoyée sur Internet pour le feu tricolore instantané.</p>
+        </div>
+
+        <div class="scam-grid">
+          <div class="card">
+            <h3>Essayez avec un exemple réel ou votre texte</h3>
+            <div class="scam-samples">
+              <button type="button" class="chip-btn" data-scam="colis">Faux colis Chronopost</button>
+              <button type="button" class="chip-btn" data-scam="banque">Faux conseiller bancaire</button>
+              <button type="button" class="chip-btn" data-scam="famille">Vrai SMS de sa fille</button>
+            </div>
+            <label for="scam-input" class="field-label">Message à analyser</label>
+            <textarea id="scam-input" rows="4" placeholder="Collez ici un SMS ou un e-mail suspect…"></textarea>
+            <button type="button" class="btn btn--primary btn--full" id="scam-check-btn">
+              Vérifier maintenant (feu tricolore)
+            </button>
+          </div>
+
+          <div class="card scam-verdict" id="scam-verdict" aria-live="polite">
+            <div class="verdict-light verdict-light--neutral" id="verdict-light">
+              <span class="verdict-dot" aria-hidden="true"></span>
+              <strong id="verdict-title">En attente d’un message</strong>
+            </div>
+            <p id="verdict-summary">Choisissez un exemple à gauche ou collez un message pour voir le verdict immédiat de Jouvi.</p>
+            <ul class="detail-list" id="verdict-reasons"></ul>
+            <p class="verdict-tip" id="verdict-tip"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pourquoi télécharger Jouvi ? (Dynamique selon profil Moi / Aidant) -->
+    <section class="section" id="pourquoi">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">POURQUOI CHOISIR JOUVI</div>
+          <h2 id="why-title">Une application qui s’adapte à vous, et jamais l’inverse</h2>
+          <p id="why-subtitle">Contrairement aux assistants classiques faits pour les technophiles, chaque détail de Jouvi est pensé pour le calme et la clarté.</p>
+        </div>
+
+        <div class="pillars-grid" id="pillars-grid"></div>
+
+        <!-- Comparatif clair -->
+        <div class="card compare-card">
+          <h3>En un coup d’œil : Jouvi face aux outils classiques</h3>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Besoin du quotidien</th>
+                  <th>Sur un téléphone classique</th>
+                  <th>Avec Jouvi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Noter un rendez-vous</td>
+                  <td>Ouvrir l’agenda, choisir le jour, l’heure, valider dans de petits champs</td>
+                  <td><strong>Dites-le à voix haute</strong> : Jouvi l’enregistre et prévient en cas de conflit</td>
+                </tr>
+                <tr>
+                  <td>Comprendre un courrier papier</td>
+                  <td>Difficile à lire, termes administratifs complexes</td>
+                  <td><strong>1 photo</strong> : Jouvi lit et résume en 4 points simples à voix haute</td>
+                </tr>
+                <tr>
+                  <td>Repérer un SMS d’arnaque</td>
+                  <td>Aucun avertissement clair avant de cliquer</td>
+                  <td><strong>Feu tricolore instantané</strong> (Vert / Orange / Rouge) + avis d’un proche en 1 geste</td>
+                </tr>
+                <tr>
+                  <td>Suivre ses médicaments</td>
+                  <td>Souvent oublié ou réparti dans plusieurs applis</td>
+                  <td><strong>Pilulier vocal complet</strong> : ajout à la voix, photo de la boîte, stock pharmacie, alertes parlées et bilan 7 jours</td>
+                </tr>
+                <tr>
+                  <td>Rassurer sa famille</td>
+                  <td>Taper un message complet sur un petit clavier</td>
+                  <td><strong>Grandes cartes Proches (photo/initiales)</strong>, bouton « Tout va bien aujourd’hui » et anniversaires annoncés le matin</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Téléchargement & Installation en 3 étapes -->
+    <section class="section section--download" id="telecharger">
+      <div class="container">
+        <div class="download-box">
+          <div class="download-box__info">
+            <div class="eyebrow eyebrow--light">VERSION ACTUELLE · JOUVI 2.9.1</div>
+            <h2>Essayez Jouvi gratuitement sur votre téléphone Android</h2>
+            <p>
+              Mise à jour directe sans perte de données. Compatible Android 10 à Android 16 (18,5 Mo).
+              Un proche peut tout préparer en 5 minutes grâce à l’<strong>Espace proche / aidant</strong> intégré (avec mode démonstration pilulier et guide batterie Xiaomi/Samsung).
+            </p>
+            <div class="download-actions">
+              <a class="btn btn--light btn--lg" href="https://drive.google.com/file/d/1gTb-FAwA6aeNFPO8u2EjMsnHZTaF5OqM/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+                Télécharger Jouvi 2.9.1 (APK)
+              </a>
+              <a class="btn btn--ghost-light btn--lg" href="https://drive.google.com/drive/folders/1_nWrnfzyNz4ub0Q7abl87xpSiUnJOPwm" target="_blank" rel="noopener noreferrer">
+                Ouvrir le dossier Drive 2.9.1
+              </a>
+            </div>
+            <p class="download-meta">Android 10+ · Aligné 16 Kio · 822 tests validés · Sans publicité · Données locales chiffrées</p>
+          </div>
+
+          <div class="steps-card">
+            <h3>Installation simple en 3 étapes</h3>
+            <ol class="install-steps">
+              <li>
+                <strong>1. Téléchargez le fichier APK</strong>
+                <span>Touchez « Télécharger Jouvi 2.9.1 » sur votre téléphone Android.</span>
+              </li>
+              <li>
+                <strong>2. Ouvrez et validez l’installation</strong>
+                <span>Autorisez simplement l’installation depuis votre navigateur si Android le demande.</span>
+              </li>
+              <li>
+                <strong>3. Choisissez votre confort</strong>
+                <span>Réglez la taille du texte et testez votre voix en 1 minute — ou laissez un proche configurer l’Espace aidant.</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ interactive -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <div class="section-head">
+          <div class="eyebrow">QUESTIONS FRÉQUENTES</div>
+          <h2>Tout savoir avant de commencer</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Faut-il être à l’aise avec un smartphone pour utiliser Jouvi ?</summary>
+            <p>Non, c’est justement tout l’intérêt de Jouvi. Les boutons sont grands, les textes sont en français clair sans jargon, la police s’agrandit jusqu’à 200 % et presque tout peut se faire à la voix.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Est-ce que Jouvi peut envoyer un SMS ou appeler quelqu’un par erreur ?</summary>
+            <p>Jamais. Avant d’envoyer un SMS ou d’ouvrir un appel (y compris les numéros d’urgence 15, 112 ou 18), Jouvi affiche toujours un récapitulatif clair et attend votre confirmation explicite.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Que deviennent mes données personnelles (médicaments, proches, notes) ?</summary>
+            <p>Votre pilulier, votre fiche d’urgence, vos notes et votre répertoire restent stockés et chiffrés uniquement sur votre téléphone. Un mode « Conversation privée » permet aussi de discuter sans rien enregistrer. Une sauvegarde chiffrée est disponible si vous changez de téléphone.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Un enfant ou un aidant peut-il préparer l’application à l’avance ?</summary>
+            <p>Oui ! Dans <em>Réglages</em>, un <strong>Espace proche / aidant</strong> permet de tout configurer en 5 minutes : taille de texte recommandée, voix lente, adresse du domicile pour « Rentrer chez moi », proches de confiance, pilulier et autorisations.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Est-ce que Jouvi fonctionne sans connexion Internet ?</summary>
+            <p>Les outils locaux restent disponibles hors ligne : pilulier, carnet, rappels, minuteur cuisine, loupe de lecture, lampe torche, fiche d’urgence, guides maison et vérification anti-arnaque instantanée. Internet est nécessaire uniquement pour la radio en direct, les actualités et les réponses intelligentes en ligne.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Jouvi</strong> — Compagnon vocal simple, rassurant et respectueux de votre vie privée.
+      </div>
+      <div class="footer-links">
+        <a href="#essayer">Simulateur</a>
+        <a href="#outils">Fonctionnalités</a>
+        <a href="#anti-arnaque">Anti-arnaque</a>
+        <a href="#telecharger">Télécharger 2.9.1</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
