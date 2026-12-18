@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "channel": "direct/stable",
+  "packageId": "fr.jouvence.jouvi",
+  "status": "available",
+  "versionCode": 108,
+  "versionName": "3.9.2",
+  "minSdk": 29,
+  "sizeBytes": 20415998,
+  "sha256": "2f5de3c3004c990fa89ab0fd57467615e5de619853c669c9a3144b9cb7ad56ae",
+  "apkPath": "/v1/direct/Jouvi-3.9.2.apk",
+  "notesFr": [
+    "Mises à jour directes intégrées directement dans Jouvi.,Vérification cryptographique automatique avant chaque téléchargement.,Reprise automatique en cas de coupure réseau sans perdre vos données."
+  ],
+  "expiresAt": "2027-06-16T02:03:49.303Z",
+  "releaseNumber": 1,
+  "keyId": "key-2026-1"
+}
