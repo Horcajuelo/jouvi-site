@@ -3,16 +3,18 @@
   "channel": "direct/stable",
   "packageId": "fr.jouvence.jouvi",
   "status": "available",
-  "versionCode": 108,
-  "versionName": "3.9.2",
+  "versionCode": 115,
+  "versionName": "4.0.0",
   "minSdk": 29,
-  "sizeBytes": 20415998,
-  "sha256": "2f5de3c3004c990fa89ab0fd57467615e5de619853c669c9a3144b9cb7ad56ae",
-  "apkPath": "/v1/direct/Jouvi-3.9.2.apk",
+  "sizeBytes": 20497918,
+  "sha256": "2f80d1b1da526a23505fdb4c2c8f7d71d26387fec294d23ab68953246f91a141",
+  "apkPath": "/v1/direct/Jouvi-4.0.0.apk",
   "notesFr": [
-    "Mises à jour directes intégrées directement dans Jouvi.,Vérification cryptographique automatique avant chaque téléchargement.,Reprise automatique en cas de coupure réseau sans perdre vos données."
+    "Compréhension et actions quotidiennes renforcées (météo, rappels, courses, agenda).",
+    "Conversation vocale plus naturelle (anti-écho, vouvoiement, débit ajustable) et protection anti-arnaques locale.",
+    "Accueil accessible 150 %/200 %, bulle simplifiée et diagnostic local en 6 points avec réglage en un appui."
   ],
-  "expiresAt": "2027-06-16T02:03:49.303Z",
-  "releaseNumber": 1,
+  "expiresAt": "2027-06-24T19:20:35.378Z",
+  "releaseNumber": 2,
   "keyId": "key-2026-1"
 }
