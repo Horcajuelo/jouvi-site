@@ -3,18 +3,18 @@
   "channel": "direct/stable",
   "packageId": "fr.jouvence.jouvi",
   "status": "available",
-  "versionCode": 115,
-  "versionName": "4.0.0",
+  "versionCode": 116,
+  "versionName": "4.0.1",
   "minSdk": 29,
-  "sizeBytes": 20497918,
-  "sha256": "2f80d1b1da526a23505fdb4c2c8f7d71d26387fec294d23ab68953246f91a141",
-  "apkPath": "/v1/direct/Jouvi-4.0.0.apk",
+  "sizeBytes": 20514302,
+  "sha256": "67011537fe157265ef44acc960c32d023b0c745d533046853110aa8c14e0ea37",
+  "apkPath": "/v1/direct/Jouvi-4.0.1.apk",
   "notesFr": [
-    "Compréhension et actions quotidiennes renforcées (météo, rappels, courses, agenda).",
-    "Conversation vocale plus naturelle (anti-écho, vouvoiement, débit ajustable) et protection anti-arnaques locale.",
-    "Accueil accessible 150 %/200 %, bulle simplifiée et diagnostic local en 6 points avec réglage en un appui."
+    "Réorganisation libre des 14 tuiles dans Mes outils (Monter, Descendre, En 1er).",
+    "Choix de disposition : Automatique, Liste 1 colonne ou Grille 2 colonnes, inclus dans la sauvegarde chiffrée.",
+    "Rétablissement par défaut avec confirmation et lisibilité préservée à 200 %."
   ],
-  "expiresAt": "2027-06-24T19:20:35.378Z",
-  "releaseNumber": 2,
+  "expiresAt": "2027-06-25T00:46:21.399Z",
+  "releaseNumber": 3,
   "keyId": "key-2026-1"
 }
