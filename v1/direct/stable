@@ -3,18 +3,18 @@
   "channel": "direct/stable",
   "packageId": "fr.jouvence.jouvi",
   "status": "available",
-  "versionCode": 116,
-  "versionName": "4.0.1",
+  "versionCode": 117,
+  "versionName": "4.0.2",
   "minSdk": 29,
   "sizeBytes": 20514302,
-  "sha256": "67011537fe157265ef44acc960c32d023b0c745d533046853110aa8c14e0ea37",
-  "apkPath": "/v1/direct/Jouvi-4.0.1.apk",
+  "sha256": "a9f1a4fea7cda0d2d94dc4321f47aa515b666aa0c4450117df7f18c4f84bd0ee",
+  "apkPath": "/v1/direct/Jouvi-4.0.2.apk",
   "notesFr": [
-    "Réorganisation libre des 14 tuiles dans Mes outils (Monter, Descendre, En 1er).",
-    "Choix de disposition : Automatique, Liste 1 colonne ou Grille 2 colonnes, inclus dans la sauvegarde chiffrée.",
-    "Rétablissement par défaut avec confirmation et lisibilité préservée à 200 %."
+    "Harmonisation complète au vouvoiement sur tous les écrans, aides et messages de Jouvi",
+    "Alignement des retours vocaux, du carnet, de la météo et du guidage pour un ton respectueux et uniforme",
+    "Validation complète des suites unitaires (938 Debug / 910 Play), Lint (0 erreur) et émulateur (101/101)"
   ],
-  "expiresAt": "2027-06-25T00:46:21.399Z",
-  "releaseNumber": 3,
+  "expiresAt": "2027-06-26T13:13:17.663Z",
+  "releaseNumber": 4,
   "keyId": "key-2026-1"
 }
