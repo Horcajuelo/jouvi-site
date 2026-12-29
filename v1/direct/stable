@@ -3,18 +3,18 @@
   "channel": "direct/stable",
   "packageId": "fr.jouvence.jouvi",
   "status": "available",
-  "versionCode": 118,
-  "versionName": "4.0.3",
+  "versionCode": 119,
+  "versionName": "4.0.4",
   "minSdk": 29,
   "sizeBytes": 20530686,
-  "sha256": "521266b7651c7d92d6da785cd2767a326c48a7dd7419b764fccd0301c2664b56",
-  "apkPath": "/v1/direct/Jouvi-4.0.3.apk",
+  "sha256": "3cdf8791e7abbe1ac9dba5ba4e009a6074e4ebcffa80564c344b35d4690232e2",
+  "apkPath": "/v1/direct/Jouvi-4.0.4.apk",
   "notesFr": [
-    "Commandes vocales complètes au vouvoiement : lecture, guidage, réglages, SMS, rappels, radio et mises à jour",
-    "Choix vocal du ton de Gemini (« Pouvez-vous me tutoyer ? » / « Vouvoyez-moi »), protégé en mode privé et réinitialisé à l’effacement complet",
-    "Validation complète : 942 tests Debug / 914 Play, Lint 0 erreur, mise à jour 4.0.2 → 4.0.3 vérifiée sur Android 16 et Android 10"
+    "Vérification et proposition automatique des mises à jour signées à chaque lancement de Jouvi",
+    "Interrupteur « Vérifier les mises à jour à chaque lancement » ajouté dans Mises à jour (activé par défaut)",
+    "Validation complète : 943 tests Debug / 914 Play, Lint 0 erreur, mise à jour 4.0.3 → 4.0.4 vérifiée sur Android 16"
   ],
-  "expiresAt": "2027-06-27T00:05:20.115Z",
-  "releaseNumber": 5,
+  "expiresAt": "2027-06-27T00:16:10.682Z",
+  "releaseNumber": 6,
   "keyId": "key-2026-1"
 }
