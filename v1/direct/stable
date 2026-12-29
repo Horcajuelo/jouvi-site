@@ -3,18 +3,18 @@
   "channel": "direct/stable",
   "packageId": "fr.jouvence.jouvi",
   "status": "available",
-  "versionCode": 119,
-  "versionName": "4.0.4",
+  "versionCode": 120,
+  "versionName": "4.1.0",
   "minSdk": 29,
-  "sizeBytes": 20530686,
-  "sha256": "3cdf8791e7abbe1ac9dba5ba4e009a6074e4ebcffa80564c344b35d4690232e2",
-  "apkPath": "/v1/direct/Jouvi-4.0.4.apk",
+  "sizeBytes": 28702774,
+  "sha256": "a62b92c2c7d70f897cb9af895ba42495e21b59e580c17d5e908e3f029ebe760e",
+  "apkPath": "/v1/direct/Jouvi-4.1.0.apk",
   "notesFr": [
-    "Vérification et proposition automatique des mises à jour signées à chaque lancement de Jouvi",
-    "Interrupteur « Vérifier les mises à jour à chaque lancement » ajouté dans Mises à jour (activé par défaut)",
-    "Validation complète : 943 tests Debug / 914 Play, Lint 0 erreur, mise à jour 4.0.3 → 4.0.4 vérifiée sur Android 16"
+    "Nouveau bouton « Donner mon avis ou signaler un souci » dans Réglages pour transmettre un retour facilement",
+    "Suivi technique anonyme des versions, crashs et consommations (jamais vos messages, coupé en mode privé, désactivable)",
+    "Validation complète : 946 tests Debug / 917 Play, Lint 0 erreur, mise à jour 4.0.4 → 4.1.0 vérifiée sur Android 16"
   ],
-  "expiresAt": "2027-06-27T00:16:10.682Z",
-  "releaseNumber": 6,
+  "expiresAt": "2027-06-27T00:42:09.504Z",
+  "releaseNumber": 7,
   "keyId": "key-2026-1"
 }
