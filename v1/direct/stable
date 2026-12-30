@@ -3,18 +3,18 @@
   "channel": "direct/stable",
   "packageId": "fr.jouvence.jouvi",
   "status": "available",
-  "versionCode": 120,
-  "versionName": "4.1.0",
+  "versionCode": 121,
+  "versionName": "4.1.1",
   "minSdk": 29,
-  "sizeBytes": 28702774,
-  "sha256": "a62b92c2c7d70f897cb9af895ba42495e21b59e580c17d5e908e3f029ebe760e",
-  "apkPath": "/v1/direct/Jouvi-4.1.0.apk",
+  "sizeBytes": 28719158,
+  "sha256": "8a5177081b58397411ef93bc5c136dd4a6622b0894da5a9ab762ea495ef464cc",
+  "apkPath": "/v1/direct/Jouvi-4.1.1.apk",
   "notesFr": [
-    "Nouveau bouton « Donner mon avis ou signaler un souci » dans Réglages pour transmettre un retour facilement",
-    "Suivi technique anonyme des versions, crashs et consommations (jamais vos messages, coupé en mode privé, désactivable)",
-    "Validation complète : 946 tests Debug / 917 Play, Lint 0 erreur, mise à jour 4.0.4 → 4.1.0 vérifiée sur Android 16"
+    "Parcours photo restauré depuis Mes outils et messages d’erreur Vision plus clairs",
+    "Garde-fou budget doux par appareil (bascule locale automatique sans couper vos rappels)",
+    "Espace proche / aidant enrichi : check-list 5 voyants et nom de suivi pour Jouvi Admin"
   ],
-  "expiresAt": "2027-06-27T00:42:09.504Z",
-  "releaseNumber": 7,
+  "expiresAt": "2027-06-28T19:45:56.195Z",
+  "releaseNumber": 8,
   "keyId": "key-2026-1"
 }

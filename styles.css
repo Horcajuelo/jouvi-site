@@ -1368,6 +1368,39 @@ textarea {
   border: 1px solid var(--border);
 }
 
+/* Carte QR code d'installation (rendez-vous à domicile) */
+.qr-install-card {
+  margin-top: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 18px;
+  padding: 0.85rem 1rem;
+}
+
+.qr-install-card img {
+  width: 104px;
+  height: 104px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.qr-install-card strong {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 0.2rem;
+}
+
+.qr-install-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.94;
+}
+
 /* Responsive */
 @media (max-width: 1080px) {
   .screens-grid {

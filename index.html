@@ -119,7 +119,7 @@
         <div class="hero__demo" id="essayer">
           <div class="phone-frame" aria-label="Simulateur interactif de Jouvi">
             <div class="phone-status">
-              <span>Jouvi 2.9.1 · Démo en direct</span>
+              <span id="demo-version-label">Jouvi 4.1.1 · Démo en direct</span>
               <span class="phone-pill">En ligne</span>
             </div>
 
@@ -486,21 +486,28 @@
       <div class="container">
         <div class="download-box">
           <div class="download-box__info">
-            <div class="eyebrow eyebrow--light">PRÉSENTATION &amp; INSTALLATION · JOUVI 2.9.1</div>
+            <div class="eyebrow eyebrow--light" id="dl-eyebrow">PRÉSENTATION &amp; INSTALLATION · JOUVI 4.1.1</div>
             <h2>Envie d’essayer Jouvi pour vous ou pour un parent ?</h2>
             <p>
               Choisissez ce qui vous intéresse ci-contre pour préparer votre demande de présentation à domicile,
-              ou accédez directement à l’installation Android (Android 10 à 16 · 18,5 Mo · sans publicité).
+              ou accédez directement à l’installation Android (Android 10 à 16 · sans publicité · mises à jour automatiques signées).
             </p>
             <div class="download-actions">
-              <a class="btn btn--light btn--lg" href="https://drive.google.com/file/d/1gTb-FAwA6aeNFPO8u2EjMsnHZTaF5OqM/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-                Télécharger Jouvi 2.9.1 (APK)
+              <a class="btn btn--light btn--lg" id="dl-apk-btn" href="v1/direct/Jouvi-4.1.1.apk" download>
+                Télécharger Jouvi 4.1.1 (APK)
               </a>
-              <a class="btn btn--ghost-light btn--lg" href="https://drive.google.com/drive/folders/1_nWrnfzyNz4ub0Q7abl87xpSiUnJOPwm" target="_blank" rel="noopener noreferrer">
-                Dossier d’installation Drive
+              <a class="btn btn--ghost-light btn--lg" href="assets/Guide-Utilisateur-Jouvi-4.1.1.pdf" target="_blank" rel="noopener noreferrer">
+                Guide PDF imprimable (16 pages)
               </a>
             </div>
-            <p class="download-meta">Android 10+ · Aligné 16 Kio · 822 tests validés · Données chiffrées en local</p>
+            <div class="qr-install-card">
+              <img src="assets/qr-install-jouvi.svg" alt="QR code pour ouvrir cette page d’installation sur un téléphone" width="112" height="112" />
+              <div>
+                <strong>Scanner depuis le téléphone</strong>
+                <p>Scannez ce QR code avec l’appareil photo lors d’un rendez-vous pour ouvrir directement la dernière version disponible.</p>
+              </div>
+            </div>
+            <p class="download-meta" id="dl-meta">Android 10+ · Aligné 16 Kio · 950+ tests validés · Vouvoiement intégral · Données chiffrées en local</p>
           </div>
 
           <div class="steps-card">
@@ -568,7 +575,7 @@
         <a href="#apercu">L’app en images</a>
         <a href="#accompagnement">Installation</a>
         <a href="#outils">Fonctionnalités</a>
-        <a href="#rendez-vous">Présentation &amp; 2.9.1</a>
+        <a href="#rendez-vous" id="footer-version-link">Présentation &amp; 4.1.1</a>
       </div>
     </div>
   </footer>

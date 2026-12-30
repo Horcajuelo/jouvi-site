@@ -615,4 +615,38 @@
       }
     });
   }
+
+  // --- 9. Détection automatique de la dernière version publiée (v1/direct/stable) ---
+  fetch("v1/direct/stable", { cache: "no-store" })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((manifest) => {
+      if (!manifest || !manifest.versionName || !manifest.apkPath) return;
+      const version = String(manifest.versionName);
+      const sizeMb = manifest.sizeBytes
+        ? (manifest.sizeBytes / (1024 * 1024)).toFixed(1).replace(".", ",") + " Mo"
+        : "";
+      const apkHref = String(manifest.apkPath).replace(/^\/+/, "");
+
+      const demoLabel = document.getElementById("demo-version-label");
+      if (demoLabel) demoLabel.textContent = "Jouvi " + version + " · Démo en direct";
+
+      const eyebrow = document.getElementById("dl-eyebrow");
+      if (eyebrow) eyebrow.textContent = "PRÉSENTATION & INSTALLATION · JOUVI " + version;
+
+      const apkBtn = document.getElementById("dl-apk-btn");
+      if (apkBtn) {
+        apkBtn.href = apkHref;
+        apkBtn.textContent = "Télécharger Jouvi " + version + (sizeMb ? " (" + sizeMb + ")" : " (APK)");
+      }
+
+      const meta = document.getElementById("dl-meta");
+      if (meta && sizeMb) {
+        meta.textContent = "Version " + version + " · " + sizeMb
+          + " · Android 10+ · Aligné 16 Kio · Mises à jour automatiques signées · Données chiffrées en local";
+      }
+
+      const footerLink = document.getElementById("footer-version-link");
+      if (footerLink) footerLink.textContent = "Présentation & " + version;
+    })
+    .catch(() => { /* Conserver le lien statique par défaut en cas d'échec réseau */ });
 })();
